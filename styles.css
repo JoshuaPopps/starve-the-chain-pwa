@@ -1,0 +1,51 @@
+/* 1990 Treatment: gloss black, chrome, purple */
+:root{--bg:#070709;--card:#111116;--ink:#e8e6df;--muted:#a49fb3;--purple:#9d6bff;--chrome:#c9ccd6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo Narrow",system-ui,sans-serif;font-size:17px;line-height:1.45}
+header{padding:20px 16px 8px;text-align:center;border-bottom:1px solid #26262e}
+h1{font-family:UnifrakturCook,serif;font-size:2.4rem;margin:0;color:var(--chrome);letter-spacing:.02em}
+.tag{color:var(--purple);margin:4px 0;font-size:1.05rem}
+.privacy{color:var(--muted);font-size:.9rem}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+nav button{background:#17171f;color:var(--ink);border:1px solid #33333f;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+nav button.active{background:var(--purple);color:#0b0616;border-color:var(--purple);font-weight:700}
+main{max-width:720px;margin:0 auto;padding:12px 14px 40px}
+.tier{font-family:UnifrakturCook,serif;color:var(--purple);margin:26px 0 10px;font-size:1.5rem}
+.card{background:var(--card);border:1px solid #26262e;border-radius:14px;padding:16px;margin:0 0 12px}
+.card.done{border-color:var(--purple);opacity:.85}
+.title{font-weight:700;font-size:1.1rem}
+.meta{color:var(--muted);font-size:.92rem}
+.note{color:var(--muted);border-left:3px solid var(--purple);padding-left:10px}
+.go{display:inline-block;background:var(--purple);color:#0b0616;font-weight:700;border:0;border-radius:10px;padding:10px 16px;margin:6px 6px 0 0;text-decoration:none;cursor:pointer;font:inherit}
+.small{background:none;border:1px solid #33333f;color:var(--muted);border-radius:8px;padding:4px 10px;cursor:pointer}
+.tag{background:var(--purple);color:#0b0616;border-radius:6px;padding:1px 7px;font-size:.8rem;font-weight:700}
+.donedate{color:var(--purple);font-size:.92rem}
+label{display:block;margin:10px 0}
+label.check{display:flex;gap:10px;align-items:flex-start}
+input,select,textarea{width:100%;background:#0c0c10;color:var(--ink);border:1px solid #33333f;border-radius:10px;padding:10px;font:inherit;margin-top:4px}
+input[type=checkbox]{width:auto;margin-top:4px;accent-color:var(--purple)}
+.script .big{font-size:1.2rem;color:var(--chrome)}
+footer{max-width:720px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:.88rem}
+@media print{header nav,.noprint,footer{display:none}body{background:#fff;color:#000}.card{border-color:#999;background:#fff}}
+/* full build additions */
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:var(--purple);color:#0b0616;padding:8px;z-index:9}
+nav{overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;padding-bottom:4px}
+nav button{white-space:nowrap}
+.profilebar{margin:6px 0}.profilebar .small.on{background:var(--purple);color:#0b0616;font-weight:700}
+button.term{background:none;border:0;border-bottom:1px dotted var(--purple);color:var(--purple);font:inherit;padding:0;cursor:pointer}
+details.info,details.guide{margin:10px 0}details.info summary,details.guide summary{cursor:pointer;color:var(--purple);font-weight:700;padding:6px 0}
+details.info[open],details.guide[open]{border-left:3px solid var(--purple);padding-left:12px}
+.go.alt{background:#26262e;color:var(--chrome);border:1px solid #3a3a48}
+.thumb{max-width:220px;max-height:220px;border-radius:10px;border:1px solid #33333f;margin:6px 6px 6px 0;display:block}
+.proof{border-top:1px dashed #33333f;margin-top:10px;padding-top:8px}
+.small-label{font-size:.9rem;color:var(--muted)}
+.small.danger{color:#ff9d9d;border-color:#5a2b2b}
+.tour{border:2px solid var(--purple);border-radius:14px;padding:16px;margin-top:12px;background:#14101f}
+.flash{outline:2px solid var(--purple)}
+.hero .big,.card .big{font-size:1.08rem}
+:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+code{background:#0c0c10;padding:1px 5px;border-radius:5px}
+select[data-freeze]{width:auto;display:inline-block;padding:6px}
+@media print{.thumb{max-width:160px}}
+
+nav button,.go{min-height:44px}label.check{min-height:44px;align-items:center}input,select,textarea{min-height:44px}

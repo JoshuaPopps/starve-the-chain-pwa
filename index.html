@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starve the Chain — Opt-Out, Junk Mail & TCPA Evidence</title>
+<meta name="description" content="Free guided opt-out walkthrough, junk-mail removal, state privacy rights, and a TCPA call-evidence logger. All data stays on your device.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-512.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <h1>Starve the Chain</h1>
+  <p class="tag" data-i18n="tag">Get off the lists. Log the calls. Keep the evidence.</p>
+  <p class="privacy">🔒 <span data-i18n="free">Free forever — no paid tiers, no upsells. No account. No server. No analytics. Everything stays on this device.</span>
+  <button id="lang-toggle" class="small" aria-label="Cambiar idioma / Switch language">Español</button></p>
+  <div id="profile-bar" class="profilebar"></div>
+  <nav aria-label="Main">
+    <button id="btn-start" class="active" data-i18n="start">Start</button>
+    <button id="btn-walk" data-i18n="walk">Walkthrough</button>
+    <button id="btn-junk" data-i18n="junk">Junk Mail</button>
+    <button id="btn-log" data-i18n="calls">Call Log</button>
+    <button id="btn-tools" data-i18n="tools">Tools</button>
+    <button id="btn-evidence" data-i18n="evidence">Evidence</button>
+    <button id="btn-help" data-i18n="help">Help</button>
+  </nav>
+</header>
+<main id="main">
+<section id="tab-start">
+  <article class="card hero">
+    <h2 data-i18n="welcome">Welcome — here's the whole idea</h2>
+    <p class="big">Sales calls and junk mail come from <button class="term" data-term="lead">leads</button>:
+    lists with your name, address, and phone number that get bought and sold.
+    This app walks you through cutting off every list, step by step, for free —
+    and if a company keeps calling anyway, it helps you log the evidence.</p>
+    <p><button id="tour-start" class="go">▶ Take the 1-minute tour</button>
+    <button class="go alt" data-goto="help">Read the FAQ</button></p>
+    <div id="tour-box"></div>
+  </article>
+  <article class="card">
+    <h2>1 · Your state decides your strongest weapon</h2>
+    <p>Some states give you legal rights to make companies delete and stop selling your data.
+    California even has a free one-click deletion system. Pick your state:</p>
+    <label>State you live in <select id="state-select"></select></label>
+    <div id="state-advice"></div>
+  </article>
+  <article class="card">
+    <h2>2 · Household profiles</h2>
+    <p>Each person gets their own check-offs, call log, and evidence — on this one device.
+    Paid services charge $229+ for family plans. Here it's free.</p>
+    <div id="profile-list"></div>
+    <form id="profile-form">
+      <label>Add a person <input id="profile-new-name" placeholder="e.g. Penny" maxlength="40"></label>
+      <button type="submit" class="go">Add profile</button>
+    </form>
+  </article>
+  <article class="card">
+    <h2>3 · What to do first</h2>
+    <ol>
+      <li><strong>Walkthrough tab, Tier 1</strong> — Do Not Call Registry first (it starts a legal clock).</li>
+      <li><strong>Your state card above</strong> — California: DROP. Privacy-law states: sale opt-outs + <button class="term" data-term="global privacy control">GPC</button>.</li>
+      <li><strong>Junk Mail tab</strong> — count one week of junk mail as your baseline, then work the free routes.</li>
+      <li><strong>Call Log tab</strong> — every sales call from now on gets logged. That's your evidence.</li>
+    </ol>
+    <p class="note">Every opt-out is submitted by you personally — this app guides and tracks, it never submits for you.
+    Never upload ID scans; no legitimate route here requires government ID. If a form demands it, stop.</p>
+  </article>
+  <div id="due-box"></div>
+</section>
+<section id="tab-walk" style="display:none">
+  <p id="progress" class="meta"></p>
+  <p class="note">Tap <strong>ⓘ What is this?</strong> on any step for the full plain-English walkthrough:
+  what it is, why it matters, exactly how, what happens next, and the gotchas.
+  Broker steps also let you attach a screenshot as proof and remind you to recheck quarterly.</p>
+  <div id="walk-list"></div>
+</section>
+<section id="tab-junk" style="display:none">
+  <article class="card">
+    <h2>Junk Mail Reducer</h2>
+    <p class="big">Addressed junk mail can drop <strong>70–90% over a few months</strong> if you work the free routes below.
+    Honest limits: mailings are printed weeks ahead (allow 6–12 weeks per opt-out), companies you already buy from
+    need their own removal request, and route-wide "Postal Customer" flyers (<button class="term" data-term="eddm">EDDM</button>) cannot be opted out at all.</p>
+    <p class="note">Everything here is free. One optional external extra (DMAchoice, $8/10 years to the ANA) is listed
+    last — do the free routes first and only add it if addressed prospect mail keeps coming.</p>
+    <p id="junk-progress" class="meta"></p>
+  </article>
+  <div id="junk-list"></div>
+  <form id="mail-form" class="card">
+    <h2>Mail-volume tracker</h2>
+    <p class="meta">Count junk pieces for one week before you start, then log a week now and then.
+    Watching the number fall is how you know it is working.</p>
+    <label>Week starting <input type="date" id="mail-week" required></label>
+    <label>Junk pieces that week <input type="number" id="mail-pieces" min="0" max="999" required placeholder="e.g. 23"></label>
+    <label>Of those, addressed to you by name/address <input type="number" id="mail-addressed" min="0" max="999" placeholder="optional"></label>
+    <button type="submit" class="go">Save week</button>
+  </form>
+  <p id="mail-summary" class="meta"></p>
+  <div id="mail-list"></div>
+</section>
+<section id="tab-log" style="display:none">
+  <article class="card">
+    <label>Do Not Call Registry date <input type="date" id="registry-date"></label>
+    <p class="meta"><button class="term" data-term="tcpa">TCPA</button> math in plain English: a
+    <button class="term" data-term="robocall">robocall</button> can count from the very first call.
+    A live telemarketer breaks the rule when they call a number that's been registered 31+ days
+    <em>more than once in 12 months</em>. The app does this math for you below.</p>
+    <div id="recording-advice"></div>
+    <details class="info"><summary>ⓘ Which calls DON'T count? (exemptions)</summary>
+      <p>Not every unwanted call breaks the law. Generally exempt: charities, political campaigns, surveys,
+      debt collectors calling about a real debt, and companies you already do business with or gave permission.
+      The estimate below is a <strong>ceiling, not a floor</strong> — courts decide, willfulness is hard to prove,
+      and spoofed scammers usually can't be collected from. Log everything anyway; patterns matter.</p>
+    </details>
+  </article>
+  <form id="call-form" class="card">
+    <h2>Log a call</h2>
+    <label>When <input type="datetime-local" id="call-when" required></label>
+    <label>Number shown <input id="call-number" inputmode="tel" placeholder="(602) 555-0100"></label>
+    <label>Company <input id="call-company" placeholder="Actual company name if you got it"></label>
+    <label>What they pitched <input id="call-pitch" placeholder="Solar, alarm, warranty…"></label>
+    <label class="check"><input type="checkbox" id="call-robocall"> Prerecorded voice / robocall / autodialed text (a recorded message counts even if a human dialed)</label>
+    <label class="check"><input type="checkbox" id="call-dnc"> I told them to put me on their do-not-call list</label>
+    <label class="check"><input type="checkbox" id="call-confirmed"> I confirmed my name/homeowner status (avoid next time)</label>
+    <label>Notes <textarea id="call-notes" rows="2" placeholder="Caller name, where they got the number, anything said"></textarea></label>
+    <label>Attach evidence photo (call-history screenshot, voicemail screen…)
+      <input type="file" id="call-photo" accept="image/*"></label>
+    <p class="meta">Photos are shrunk, stripped of location metadata, and stored only on this device. Nothing is uploaded, ever.</p>
+    <button type="submit" class="go">Save call</button>
+  </form>
+  <article class="card">
+    <h2>Import calls from a spreadsheet (CSV)</h2>
+    <p class="meta">Paste rows or pick a .csv file. Header row: <code>when,number,company,pitch,robocall,notes</code>
+    (any order) — or no header, same order. Dates like <code>2026-12-01 10:30</code>. Robocall: yes/true/1.</p>
+    <label>CSV file <input type="file" id="csv-file" accept=".csv,text/csv,text/plain"></label>
+    <label>…or paste CSV <textarea id="csv-text" rows="4" placeholder="when,number,company,pitch,robocall,notes"></textarea></label>
+    <button id="csv-import" class="go">Import</button>
+    <p id="csv-result" class="meta" role="status"></p>
+  </article>
+  <p id="log-summary" class="meta"></p>
+  <div id="call-list"></div>
+</section>
+<section id="tab-tools" style="display:none">
+  <article class="card">
+    <h2>Credit freeze tracker</h2>
+    <p>A <button class="term" data-term="credit freeze">credit freeze</button> blocks strangers from opening
+    accounts in your name. It's free at every bureau and does <strong>not</strong> hurt your credit score.
+    Never store freeze PINs in this app — keep them in a password manager.</p>
+    <div id="freeze-list"></div>
+    <details class="info"><summary>ⓘ Freeze vs lock vs fraud alert — what's the difference?</summary>
+      <p><strong>Freeze:</strong> free, required by law, strongest. You thaw it temporarily when you apply for credit.</p>
+      <p><strong>Lock:</strong> a paid product the bureaus sell that does roughly the same thing. You don't need it — the freeze is free.</p>
+      <p><strong>Fraud alert:</strong> tells lenders to verify your identity first. Weaker than a freeze; useful if you're actively applying for credit.</p>
+      <p><strong>ChexSystems / Innovis:</strong> lesser-known bureaus (bank accounts / general). Freezing them too closes side doors.</p>
+    </details>
+  </article>
+  <article class="card">
+    <h2>Settlement tracker</h2>
+    <p>If a company offers to pay you to settle, track it here.
+    <button class="term" data-term="settlement">What is a settlement?</button></p>
+    <form id="settlement-form">
+      <label>Company <input id="set-company" required placeholder="Company name"></label>
+      <label>Stage <select id="set-stage">
+        <option>Demand sent</option><option>They responded</option><option>Offer received</option>
+        <option>Agreement signed</option><option>Paid</option><option>Filed in court</option><option>Dropped</option>
+      </select></label>
+      <label>Amount offered / paid ($) <input id="set-amount" type="number" min="0" step="0.01" placeholder="0"></label>
+      <label>Date <input id="set-date" type="date"></label>
+      <label>Notes <input id="set-notes" placeholder="Certified mail #, contact name…"></label>
+      <button type="submit" class="go">Save</button>
+    </form>
+    <p id="settlement-summary" class="meta"></p>
+    <div id="settlement-list"></div>
+    <details class="info"><summary>ⓘ Tax + safety warnings — read before accepting money</summary>
+      <p>Settlements over $600 may come with a <button class="term" data-term="1099">1099</button> tax form.
+      That's normal, but plan for taxes and talk to a tax professional — this app doesn't give tax advice.</p>
+      <p>If they ask for your Social Security number to pay you, be careful: it can be legitimate for a 1099,
+      but verify who you're dealing with first, and never send it by plain email. Get the agreement in writing
+      <em>before</em> you withdraw any complaint or claim.</p>
+    </details>
+  </article>
+  <article class="card">
+    <h2>Small-claims lookup</h2>
+    <p><button class="term" data-term="small claims">Small claims court</button> is built for regular people:
+    low fees, no lawyer needed. Limits and fees differ by state — pick yours:</p>
+    <label>State <select id="small-select"></select></label>
+    <div id="small-advice"></div>
+  </article>
+  <article class="card">
+    <h2>Form-letter library</h2>
+    <p>Fill-in-the-blank letters for every situation. Templates only — not legal advice.
+    Review, personalize, and keep copies of everything you send.</p>
+    <label>Letter <select id="letter-select"></select></label>
+    <p id="letter-when" class="meta"></p>
+    <textarea id="library-out" rows="16" aria-label="Letter template"></textarea>
+    <button id="letter-copy" class="go">Copy letter</button>
+    <p id="letter-copied" class="meta" role="status"></p>
+  </article>
+  <h2 class="tier">Guides — tap any topic</h2>
+  <div id="guide-list"></div>
+</section>
+<section id="tab-evidence" style="display:none">
+  <article class="card noprint">
+    <h2>Your details (for the letter)</h2>
+    <label>Name <input id="profile-name" autocomplete="name"></label>
+    <label>Phone <input id="profile-phone" inputmode="tel"></label>
+    <label>Company <select id="letter-company"></select></label>
+    <button id="make-letter" class="go">Build demand letter</button>
+    <textarea id="letter-out" rows="18" placeholder="Demand-letter template appears here. Template only — not legal advice."></textarea>
+    <p>
+      <a class="go" target="_blank" rel="noopener" href="https://www.donotcall.gov/report.html">Report to FTC →</a>
+      <a class="go" target="_blank" rel="noopener" href="https://consumercomplaints.fcc.gov/">Report to FCC →</a>
+    </p>
+    <details class="info"><summary>ⓘ Small-claims checklist — how a case actually goes</summary>
+      <ol>
+        <li>Real company name + mailing address (spoofed scammers are judgment-proof — you can't collect from a ghost).</li>
+        <li>Call log exported below + screenshots of phone call history.</li>
+        <li>Registry confirmation showing your registration date.</li>
+        <li>Demand letter sent certified mail; keep the receipt; wait 30 days.</li>
+        <li>File in small claims (see Tools tab for your state's limit + fee); TCPA claims generally have a 4-year deadline.</li>
+        <li>Winning and collecting are two different things — a real US company usually settles or pays; a shell company may not.</li>
+      </ol>
+    </details>
+    <button id="print-evidence" class="go">Print / save evidence report (free)</button>
+    <button id="export-data" class="go alt">Download my data (JSON backup)</button>
+    <label class="meta">Restore backup <input type="file" id="import-data" accept=".json,application/json"></label>
+  </article>
+  <article class="card" id="evidence-body"></article>
+</section>
+<section id="tab-help" style="display:none">
+  <article class="card script">
+    <h2>When a sales call lands</h2>
+    <p class="big">Never confirm your name, homeowner status, or address.<br>
+    Confirmation validates the lead and gets it resold as "verified."</p>
+    <ol>
+      <li><strong>"Who's calling, and what company is this?"</strong> Get the real company name.</li>
+      <li><strong>"Put this number on your do-not-call list and remove it from your marketing database."</strong> Legally binding on them.</li>
+      <li><strong>"Where did you get this number?"</strong> Note the answer — it names the leaking list.</li>
+      <li>Hang up. Don't argue, don't press buttons, don't say "yes."</li>
+      <li>Log it in the Call Log tab. Screenshot the call history.</li>
+    </ol>
+    <p>Robocall: hang up, press nothing. Spam text: forward to <strong>7726</strong>, then block.</p>
+  </article>
+  <h2 class="tier">Questions people ask</h2>
+  <div id="faq-list"></div>
+  <h2 class="tier">Words explained (glossary)</h2>
+  <p class="meta">Every jargon word in this app, in plain English. Tap any underlined word anywhere to jump here.</p>
+  <div id="glossary-list"></div>
+  <article class="card">
+    <h2>Your data, your device</h2>
+    <p>This app has no server and no account. Your check-offs, call log, photos, and letters live in
+    this browser's storage on this device only. Clearing browser site data erases them —
+    use <em>Download my data</em> in the Evidence tab for a backup.</p>
+    <button id="wipe-data" class="small danger">Erase everything in this app</button>
+  </article>
+</section>
+</main>
+<footer>
+  <p>Starve the Chain is an information and record-keeping tool, not a law firm.
+  Nothing here is legal advice. Opt-outs are submitted by you personally.
+  Estimates are statutory ranges; courts decide actual awards. This app is free — every feature, including the evidence report and demand letter. Optional third-party services are labeled with their own prices.</p>
+</footer>
+<script src="./data.js"></script>
+<script src="./states.js"></script>
+<script src="./content.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
