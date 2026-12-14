@@ -150,3 +150,33 @@ ok(a.violations===1 && a.flags.some(f=>f.type==='internal-dnc'), 'internal DNC r
 ok(/ceiling/.test(fs.readFileSync(__dirname+'/app.js','utf8')), 'estimate labeled ceiling');
 ok(/exemptions/.test(index) || /DON'T count/.test(fs.readFileSync(__dirname+'/index.html','utf8')), 'exempt calls explained');
 console.log('starve-the-chain review fixes: ' + n + ' total assertions passed');
+
+/* Dec 13 2026: do-it-all improvements */
+const app3 = require('./app.js');
+ok(STC_STEPS.every(s => !s.url || /^https:\/\//.test(app3.deepLinkFor(s))), 'deep links https');
+ok(app3.deepLinkFor({id:'dnc',url:'https://www.donotcall.gov/'}) === 'https://www.donotcall.gov/register.html', 'dnc deep link exact page');
+let st = app3.streakStats(['2026-12-11','2026-12-12','2026-12-13'], '2026-12-13');
+ok(st.current===3 && st.activeToday && st.thisWeek===3, 'streak current');
+st = app3.streakStats(['2026-12-10','2026-12-12'], '2026-12-13');
+ok(st.current===1 && !st.activeToday, 'streak survives to end of today');
+const spokeo = STC_STEPS.find(s=>s.id==='spokeo');
+ok(app3.nextRecheck(spokeo,'2026-10-01',null).date==='2026-11-15', '45-day recheck');
+ok(app3.nextRecheck(spokeo,'2026-10-01',{date:'2026-11-20',result:'still gone'}).date==='2026-12-30', '90-day recheck after proof');
+const rc = app3.recheckItems(STC_STEPS,{done:{spokeo:'2026-10-01'},proof:{}},'2026-12-13',30);
+ok(rc.length===1 && rc[0].overdue && rc[0].days===45, 'recheck due list');
+const hs = app3.householdSummary([{id:'a',name:'A',done:{dnc:'2026-01-01'},calls:[{}]},{id:'b',name:'B',done:{},calls:[]}], STC_STEPS);
+ok(hs.people[0].done===1 && hs.people[1].next && hs.totalPossible===STC_STEPS.length*2, 'household summary');
+const pv = app3.csvPreview('date,phone,business,notes\n2026-12-01 10:30,602-555-0100,SolarCo,hi\n2026-12-01 10:30,6025550100,SolarCo,dupe\nbad,x,Y,z',
+  [{when:'2026-12-01T10:30',number:'(602) 555-0100',company:'solarco'}]);
+ok(pv.fresh.length===0 && pv.duplicates===2 && pv.skipped===1, 'csv wizard aliases + dedupe');
+const pv2 = app3.csvPreview('when,number,company\n2026-12-02 09:00,555,Co', []);
+ok(pv2.fresh.length===1, 'csv wizard fresh row');
+const pack = app3.evidencePackHTML({name:'Test <b>',registryDate:'2026-01-01',stateCode:'AZ',done:{dnc:'2026-01-02'},
+  calls:[{when:'2026-12-01T10:00',company:'SolarCo',number:'555',robocall:true}],
+  attachments:[],profile:{name:'Test',phone:'555'}}, STC_STEPS, '2026-12-13');
+ok(pack.includes('Evidence Pack') && pack.includes('Demand letter — SolarCo') && pack.includes('Test &lt;b&gt;') && pack.includes('ceiling'), 'evidence pack one file, escaped');
+ok(app3.AZ_PRIVACY.checked==='2026-12-13' && /No comprehensive/.test(app3.AZ_PRIVACY.status) && app3.AZ_PRIVACY.bills.length>=2, 'AZ tracker static snapshot');
+ok(app3.I18N.es.packEv && app3.I18N.es.streakH && app3.TOUR_ES.length===5, 'fuller spanish chrome + tour');
+ok(index.includes('streak-box') && index.includes('az-box') && index.includes('csv-preview') && index.includes('pack-evidence'), 'new UI wired');
+ok(fs.readFileSync(__dirname+'/sw.js','utf8').includes("+'v7'"), 'sw cache v7');
+console.log('starve-the-chain do-it-all: ' + n + ' total assertions passed');

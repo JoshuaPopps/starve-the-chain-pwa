@@ -36,29 +36,29 @@
     lists with your name, address, and phone number that get bought and sold.
     This app walks you through cutting off every list, step by step, for free —
     and if a company keeps calling anyway, it helps you log the evidence.</p>
-    <p><button id="tour-start" class="go">▶ Take the 1-minute tour</button>
-    <button class="go alt" data-goto="help">Read the FAQ</button></p>
+    <p><button id="tour-start" class="go" data-i18n="tour">▶ Take the 1-minute tour</button>
+    <button class="go alt" data-goto="help" data-i18n="faqBtn">Read the FAQ</button></p>
     <div id="tour-box"></div>
   </article>
   <article class="card">
-    <h2>1 · Your state decides your strongest weapon</h2>
+    <h2 data-i18n="stateH">1 · Your state decides your strongest weapon</h2>
     <p>Some states give you legal rights to make companies delete and stop selling your data.
     California even has a free one-click deletion system. Pick your state:</p>
     <label>State you live in <select id="state-select"></select></label>
     <div id="state-advice"></div>
   </article>
   <article class="card">
-    <h2>2 · Household profiles</h2>
+    <h2 data-i18n="houseH">2 · Household profiles</h2>
     <p>Each person gets their own check-offs, call log, and evidence — on this one device.
     Paid services charge $229+ for family plans. Here it's free.</p>
     <div id="profile-list"></div>
     <form id="profile-form">
-      <label>Add a person <input id="profile-new-name" placeholder="e.g. Penny" maxlength="40"></label>
-      <button type="submit" class="go">Add profile</button>
+      <label>Add a person <input id="profile-new-name" placeholder="e.g. Alex" maxlength="40"></label>
+      <button type="submit" class="go" data-i18n="addProfile">Add profile</button>
     </form>
   </article>
   <article class="card">
-    <h2>3 · What to do first</h2>
+    <h2 data-i18n="firstH">3 · What to do first</h2>
     <ol>
       <li><strong>Walkthrough tab, Tier 1</strong> — Do Not Call Registry first (it starts a legal clock).</li>
       <li><strong>Your state card above</strong> — California: DROP. Privacy-law states: sale opt-outs + <button class="term" data-term="global privacy control">GPC</button>.</li>
@@ -68,7 +68,9 @@
     <p class="note">Every opt-out is submitted by you personally — this app guides and tracks, it never submits for you.
     Never upload ID scans; no legitimate route here requires government ID. If a form demands it, stop.</p>
   </article>
+  <div id="streak-box"></div>
   <div id="due-box"></div>
+  <div id="az-box"></div>
 </section>
 <section id="tab-walk" style="display:none">
   <p id="progress" class="meta"></p>
@@ -79,7 +81,7 @@
 </section>
 <section id="tab-junk" style="display:none">
   <article class="card">
-    <h2>Junk Mail Reducer</h2>
+    <h2 data-i18n="junkH">Junk Mail Reducer</h2>
     <p class="big">Addressed junk mail can drop <strong>70–90% over a few months</strong> if you work the free routes below.
     Honest limits: mailings are printed weeks ahead (allow 6–12 weeks per opt-out), companies you already buy from
     need their own removal request, and route-wide "Postal Customer" flyers (<button class="term" data-term="eddm">EDDM</button>) cannot be opted out at all.</p>
@@ -89,13 +91,13 @@
   </article>
   <div id="junk-list"></div>
   <form id="mail-form" class="card">
-    <h2>Mail-volume tracker</h2>
+    <h2 data-i18n="mailH">Mail-volume tracker</h2>
     <p class="meta">Count junk pieces for one week before you start, then log a week now and then.
     Watching the number fall is how you know it is working.</p>
     <label>Week starting <input type="date" id="mail-week" required></label>
     <label>Junk pieces that week <input type="number" id="mail-pieces" min="0" max="999" required placeholder="e.g. 23"></label>
     <label>Of those, addressed to you by name/address <input type="number" id="mail-addressed" min="0" max="999" placeholder="optional"></label>
-    <button type="submit" class="go">Save week</button>
+    <button type="submit" class="go" data-i18n="saveWeek">Save week</button>
   </form>
   <p id="mail-summary" class="meta"></p>
   <div id="mail-list"></div>
@@ -116,7 +118,7 @@
     </details>
   </article>
   <form id="call-form" class="card">
-    <h2>Log a call</h2>
+    <h2 data-i18n="logCallH">Log a call</h2>
     <label>When <input type="datetime-local" id="call-when" required></label>
     <label>Number shown <input id="call-number" inputmode="tel" placeholder="(602) 555-0100"></label>
     <label>Company <input id="call-company" placeholder="Actual company name if you got it"></label>
@@ -128,15 +130,20 @@
     <label>Attach evidence photo (call-history screenshot, voicemail screen…)
       <input type="file" id="call-photo" accept="image/*"></label>
     <p class="meta">Photos are shrunk, stripped of location metadata, and stored only on this device. Nothing is uploaded, ever.</p>
-    <button type="submit" class="go">Save call</button>
+    <button type="submit" class="go" data-i18n="saveCall">Save call</button>
   </form>
   <article class="card">
-    <h2>Import calls from a spreadsheet (CSV)</h2>
-    <p class="meta">Paste rows or pick a .csv file. Header row: <code>when,number,company,pitch,robocall,notes</code>
-    (any order) — or no header, same order. Dates like <code>2026-12-01 10:30</code>. Robocall: yes/true/1.</p>
+    <h2 data-i18n="importH">Import calls (CSV wizard)</h2>
+    <ol class="meta">
+      <li><strong>Get the file:</strong> Android Phone app → Recents → ⋮ (or your carrier/bank export). Or build it in any spreadsheet.</li>
+      <li><strong>Columns:</strong> <code>when,number,company,pitch,robocall,notes</code> — aliases like <code>date,phone,caller</code> also work, any order.</li>
+      <li><strong>Preview first:</strong> duplicates of calls already logged are skipped automatically. Nothing imports until you confirm.</li>
+    </ol>
     <label>CSV file <input type="file" id="csv-file" accept=".csv,text/csv,text/plain"></label>
     <label>…or paste CSV <textarea id="csv-text" rows="4" placeholder="when,number,company,pitch,robocall,notes"></textarea></label>
-    <button id="csv-import" class="go">Import</button>
+    <button id="csv-preview" class="go alt" data-i18n="preview">Preview import</button>
+    <button id="csv-import" class="go" data-i18n="confirmImport" disabled>Confirm import</button>
+    <button id="csv-template" class="small" data-i18n="template">Download CSV template</button>
     <p id="csv-result" class="meta" role="status"></p>
   </article>
   <p id="log-summary" class="meta"></p>
@@ -144,7 +151,7 @@
 </section>
 <section id="tab-tools" style="display:none">
   <article class="card">
-    <h2>Credit freeze tracker</h2>
+    <h2 data-i18n="freezeH">Credit freeze tracker</h2>
     <p>A <button class="term" data-term="credit freeze">credit freeze</button> blocks strangers from opening
     accounts in your name. It's free at every bureau and does <strong>not</strong> hurt your credit score.
     Never store freeze PINs in this app — keep them in a password manager.</p>
@@ -157,7 +164,7 @@
     </details>
   </article>
   <article class="card">
-    <h2>Settlement tracker</h2>
+    <h2 data-i18n="settleH">Settlement tracker</h2>
     <p>If a company offers to pay you to settle, track it here.
     <button class="term" data-term="settlement">What is a settlement?</button></p>
     <form id="settlement-form">
@@ -182,20 +189,20 @@
     </details>
   </article>
   <article class="card">
-    <h2>Small-claims lookup</h2>
+    <h2 data-i18n="smallH">Small-claims lookup</h2>
     <p><button class="term" data-term="small claims">Small claims court</button> is built for regular people:
     low fees, no lawyer needed. Limits and fees differ by state — pick yours:</p>
     <label>State <select id="small-select"></select></label>
     <div id="small-advice"></div>
   </article>
   <article class="card">
-    <h2>Form-letter library</h2>
+    <h2 data-i18n="lettersH">Form-letter library</h2>
     <p>Fill-in-the-blank letters for every situation. Templates only — not legal advice.
     Review, personalize, and keep copies of everything you send.</p>
     <label>Letter <select id="letter-select"></select></label>
     <p id="letter-when" class="meta"></p>
     <textarea id="library-out" rows="16" aria-label="Letter template"></textarea>
-    <button id="letter-copy" class="go">Copy letter</button>
+    <button id="letter-copy" class="go" data-i18n="copyLetter">Copy letter</button>
     <p id="letter-copied" class="meta" role="status"></p>
   </article>
   <h2 class="tier">Guides — tap any topic</h2>
@@ -203,11 +210,11 @@
 </section>
 <section id="tab-evidence" style="display:none">
   <article class="card noprint">
-    <h2>Your details (for the letter)</h2>
+    <h2 data-i18n="detailsH">Your details (for the letter)</h2>
     <label>Name <input id="profile-name" autocomplete="name"></label>
     <label>Phone <input id="profile-phone" inputmode="tel"></label>
     <label>Company <select id="letter-company"></select></label>
-    <button id="make-letter" class="go">Build demand letter</button>
+    <button id="make-letter" class="go" data-i18n="buildLetter">Build demand letter</button>
     <textarea id="letter-out" rows="18" placeholder="Demand-letter template appears here. Template only — not legal advice."></textarea>
     <p>
       <a class="go" target="_blank" rel="noopener" href="https://www.donotcall.gov/report.html">Report to FTC →</a>
@@ -223,15 +230,17 @@
         <li>Winning and collecting are two different things — a real US company usually settles or pays; a shell company may not.</li>
       </ol>
     </details>
-    <button id="print-evidence" class="go">Print / save evidence report (free)</button>
-    <button id="export-data" class="go alt">Download my data (JSON backup)</button>
+    <button id="pack-evidence" class="go" data-i18n="packEv">⬇ One-tap evidence pack (HTML)</button>
+    <button id="print-evidence" class="go alt" data-i18n="printEv">Print / save evidence report (free)</button>
+    <p class="meta">The pack is one self-contained file: opt-out record, call log, flags, photos, demand letters, small-claims checklist. Open it in any browser and print to PDF for court.</p>
+    <button id="export-data" class="go alt" data-i18n="backup">Download my data (JSON backup)</button>
     <label class="meta">Restore backup <input type="file" id="import-data" accept=".json,application/json"></label>
   </article>
   <article class="card" id="evidence-body"></article>
 </section>
 <section id="tab-help" style="display:none">
   <article class="card script">
-    <h2>When a sales call lands</h2>
+    <h2 data-i18n="scriptH">When a sales call lands</h2>
     <p class="big">Never confirm your name, homeowner status, or address.<br>
     Confirmation validates the lead and gets it resold as "verified."</p>
     <ol>
@@ -243,13 +252,13 @@
     </ol>
     <p>Robocall: hang up, press nothing. Spam text: forward to <strong>7726</strong>, then block.</p>
   </article>
-  <h2 class="tier">Questions people ask</h2>
+  <h2 class="tier" data-i18n="faqH">Questions people ask</h2>
   <div id="faq-list"></div>
-  <h2 class="tier">Words explained (glossary)</h2>
+  <h2 class="tier" data-i18n="glossH">Words explained (glossary)</h2>
   <p class="meta">Every jargon word in this app, in plain English. Tap any underlined word anywhere to jump here.</p>
   <div id="glossary-list"></div>
   <article class="card">
-    <h2>Your data, your device</h2>
+    <h2 data-i18n="dataH">Your data, your device</h2>
     <p>This app has no server and no account. Your check-offs, call log, photos, and letters live in
     this browser's storage on this device only. Clearing browser site data erases them —
     use <em>Download my data</em> in the Evidence tab for a backup.</p>

@@ -19,9 +19,47 @@ var TOUR = [
   {title:'Your data never leaves', text:'No account, no server, no tracking. Everything is stored on this device only. Free forever — that is the whole business model: there is none.'}
 ];
 var I18N = {
-  en:{tag:'Get off the lists. Log the calls. Keep the evidence.',free:'Free forever — no paid tiers, no upsells. No account. No server. No analytics. Everything stays on this device.',start:'Start',walk:'Walkthrough',junk:'Junk Mail',calls:'Call Log',tools:'Tools',evidence:'Evidence',help:'Help',welcome:"Welcome — here's the whole idea"},
-  es:{tag:'Sal de las listas. Registra las llamadas. Guarda la evidencia.',free:'Gratis para siempre — sin niveles de pago. Sin cuenta. Sin servidor. Sin rastreo. Todo queda en este dispositivo.',start:'Inicio',walk:'Guía paso a paso',junk:'Correo basura',calls:'Registro de llamadas',tools:'Herramientas',evidence:'Evidencia',help:'Ayuda',welcome:'Bienvenido — esta es la idea completa'}
+  en:{tag:'Get off the lists. Log the calls. Keep the evidence.',free:'Free forever — no paid tiers, no upsells. No account. No server. No analytics. Everything stays on this device.',start:'Start',walk:'Walkthrough',junk:'Junk Mail',calls:'Call Log',tools:'Tools',evidence:'Evidence',help:'Help',welcome:"Welcome — here's the whole idea",
+    stateH:'1 · Your state decides your strongest weapon',houseH:'2 · Household profiles',firstH:'3 · What to do first',addProfile:'Add profile',tour:'▶ Take the 1-minute tour',faqBtn:'Read the FAQ',
+    junkH:'Junk Mail Reducer',mailH:'Mail-volume tracker',saveWeek:'Save week',logCallH:'Log a call',saveCall:'Save call',importH:'Import calls (CSV wizard)',preview:'Preview import',confirmImport:'Confirm import',template:'Download CSV template',
+    freezeH:'Credit freeze tracker',settleH:'Settlement tracker',smallH:'Small-claims lookup',lettersH:'Form-letter library',copyLetter:'Copy letter',
+    detailsH:'Your details (for the letter)',buildLetter:'Build demand letter',printEv:'Print / save evidence report (free)',packEv:'⬇ One-tap evidence pack (HTML)',backup:'Download my data (JSON backup)',
+    scriptH:'When a sales call lands',faqH:'Questions people ask',glossH:'Words explained (glossary)',dataH:'Your data, your device',
+    streakH:'🔥 Your streak',dueH:'⏰ Due soon',azH:'🌵 Arizona privacy-law tracker',remindBtn:'Enable reminders on this device',openSite:'⚡ One-tap: open opt-out page →',copyDetails:'Copy my name/phone for the form'},
+  es:{tag:'Sal de las listas. Registra las llamadas. Guarda la evidencia.',free:'Gratis para siempre — sin niveles de pago. Sin cuenta. Sin servidor. Sin rastreo. Todo queda en este dispositivo.',start:'Inicio',walk:'Guía paso a paso',junk:'Correo basura',calls:'Registro de llamadas',tools:'Herramientas',evidence:'Evidencia',help:'Ayuda',welcome:'Bienvenido — esta es la idea completa',
+    stateH:'1 · Tu estado decide tu arma más fuerte',houseH:'2 · Perfiles del hogar',firstH:'3 · Qué hacer primero',addProfile:'Agregar perfil',tour:'▶ Tour de 1 minuto',faqBtn:'Leer preguntas frecuentes',
+    junkH:'Reductor de correo basura',mailH:'Registro de volumen de correo',saveWeek:'Guardar semana',logCallH:'Registrar una llamada',saveCall:'Guardar llamada',importH:'Importar llamadas (asistente CSV)',preview:'Vista previa',confirmImport:'Confirmar importación',template:'Descargar plantilla CSV',
+    freezeH:'Registro de congelamiento de crédito',settleH:'Registro de acuerdos',smallH:'Consulta de reclamos menores',lettersH:'Cartas modelo',copyLetter:'Copiar carta',
+    detailsH:'Tus datos (para la carta)',buildLetter:'Crear carta de demanda',printEv:'Imprimir / guardar evidencia (gratis)',packEv:'⬇ Paquete de evidencia en un toque (HTML)',backup:'Descargar mis datos (copia JSON)',
+    scriptH:'Cuando llega una llamada de ventas',faqH:'Preguntas frecuentes',glossH:'Palabras explicadas (glosario)',dataH:'Tus datos, tu dispositivo',
+    streakH:'🔥 Tu racha',dueH:'⏰ Vence pronto',azH:'🌵 Ley de privacidad de Arizona',remindBtn:'Activar recordatorios en este dispositivo',openSite:'⚡ Un toque: abrir página de baja →',copyDetails:'Copiar mi nombre/teléfono para el formulario'}
 };
+var TOUR_ES = [
+  {title:'El problema', text:'Tu nombre, dirección y teléfono están en listas de mercadeo que se compran y venden. Por eso los vendedores saben tu nombre y que eres dueño de tu casa.'},
+  {title:'Paso 1 — Corta las listas', text:'La pestaña Guía va lista por lista: Registro Nacional No Llame, corredores de datos, listas de correo. Cada paso se explica solo.'},
+  {title:'Paso 2 — Correo basura', text:'La pestaña Correo basura detiene catálogos y cupones, y registra cómo se reduce tu buzón semana a semana.'},
+  {title:'Paso 3 — Registra cada llamada', text:'Las empresas que siguen llamando pueden deber $500–$1,500 por llamada según la ley federal (TCPA). El registro crea esa evidencia.'},
+  {title:'Tus datos nunca salen', text:'Sin cuenta, sin servidor, sin rastreo. Todo queda en este dispositivo. Gratis para siempre.'}
+];
+/* Arizona tracker: STATIC snapshot, checked 2026-12-13. No live feed — the app
+ * makes no network calls. Update this object by hand when the law changes. */
+var AZ_PRIVACY = { checked:'2026-12-13', status:'No comprehensive consumer privacy law in Arizona.',
+  bills:[{id:'SB 1815 (2026)', what:'Comprehensive consumer data rights (access, delete, opt out of sale/targeted ads)', outcome:'Died in Senate committee — second reading Feb 10, 2026, no hearing'},
+         {id:'SB 1790 (2026)', what:'Data-broker requirements (Arizona Consumer Data Protection Act)', outcome:'Died in committee'}],
+  today:['No DROP-style one-click deletion for Arizona — California only.','Federal tools apply: Do Not Call Registry, OptOutPrescreen, credit freezes, TCPA.','Arizona breach-notification law (A.R.S. §§ 18-551–18-552) requires notice after data breaches — it does not give deletion/opt-out rights.','Consumer Fraud Act enforcement sits with the Arizona Attorney General.'],
+  watch:'2027 session: similar bills expected. If a comprehensive law passes, this card and the state router get updated — check the date above; this is a snapshot, not live data.',
+  links:[{label:'Arizona Legislature — bill search',url:'https://www.azleg.gov/bills/'},{label:'Arizona Attorney General — consumer complaints',url:'https://www.azag.gov/consumer'}] };
+/* One-tap deep links: exact opt-out page where it differs from the step home URL.
+ * Prefill across sites is not possible (and would leak data); the copy-details
+ * button puts name/phone on the clipboard for pasting instead. */
+var DEEP_LINKS = {
+  dnc:'https://www.donotcall.gov/register.html',
+  freeze:'https://www.annualcreditreport.com/index.action',
+  'ca-drop':'https://privacy.ca.gov/drop/',
+  'google-results':'https://myactivity.google.com/results-about-you',
+  'breach-check':'https://haveibeenpwned.com/'
+};
+function deepLinkFor(step){ return DEEP_LINKS[step.id] || step.url || null; }
 
 function blankProfile(name){
   return { id:'p' + Date.now().toString(36) + Math.floor(Math.random()*1e4),
@@ -174,6 +212,12 @@ function recordingAdvice(st){
   if (st.recording === 'mixed') return st.name + ' recording rules are mixed or disputed (' + (st.recNote || 'depends on the kind of call') + '). Safest: announce "I\'m recording this call" and note their response, or just take notes. Not legal advice.';
   return st.name + ' is a one-party consent state: if you are on the call, you may record it without telling the other side' + (st.code === 'AZ' ? ' (A.R.S. § 13-3005)' : '') + '. Careful with out-of-state callers — if they are in an all-party state, the stricter rule may apply. Announcing is always safe. Not legal advice.';
 }
+var CSV_ALIASES = { when:['when','date','time','datetime','date/time','timestamp'],
+  number:['number','phone','caller','from','phone number','caller id'],
+  company:['company','caller name','business','name','organization'],
+  pitch:['pitch','subject','about','product','reason'],
+  robocall:['robocall','prerecorded','automated','spam'],
+  notes:['notes','note','comments','details'] };
 /* CSV import (pure) */
 function parseCSV(text){
   var rows = [], row = [], field = '', inQ = false;
@@ -193,10 +237,9 @@ function parseCSV(text){
 function csvToCalls(text){
   var rows = parseCSV(text); if (!rows.length) return {calls:[], skipped:0};
   var cols = ['when','number','company','pitch','robocall','notes'];
-  var first = rows[0].map(function(c){ return c.trim().toLowerCase(); });
-  if (first.filter(function(c){ return cols.indexOf(c) >= 0; }).length >= 3){
-    cols = first.map(function(c){ return cols.indexOf(c) >= 0 ? c : null; });
-    rows = rows.slice(1);
+  var mapped = csvHeaderMap(rows[0]);
+  if (mapped.filter(Boolean).length >= 2 && mapped.indexOf('when') >= 0){
+    cols = mapped; rows = rows.slice(1);
   }
   var calls = [], skipped = 0;
   rows.forEach(function(r){
@@ -250,6 +293,123 @@ function demandLetter(profile, company, calls, analysis){
     'Sincerely,', (profile.name || '[Your name]')
   ].join('\n');
 }
+
+/* --- Streaks + 45/90-day broker rechecks (pure) --- */
+function activityDates(profile){
+  var set = {};
+  Object.keys(profile.done || {}).forEach(function(k){ if (profile.done[k]) set[profile.done[k]] = 1; });
+  Object.keys(profile.proof || {}).forEach(function(k){ if (profile.proof[k] && profile.proof[k].date) set[profile.proof[k].date] = 1; });
+  (profile.calls || []).forEach(function(c){ if (c.when) set[c.when.slice(0,10)] = 1; });
+  (profile.mailWeeks || []).forEach(function(w){ if (w.week) set[w.week] = 1; });
+  Object.keys(profile.guideChecks || {}).forEach(function(k){ var d = profile.guideChecks[k]; if (d) set[d] = 1; });
+  return Object.keys(set).sort();
+}
+function streakStats(dates, today){
+  var set = {}; (dates || []).forEach(function(d){ set[d] = 1; });
+  var now = today ? new Date(today + 'T00:00:00') : new Date();
+  function key(d){ return fmtDate(d); }
+  var cursor = new Date(now);
+  if (!set[key(cursor)]) cursor.setDate(cursor.getDate() - 1); /* streak survives until end of today */
+  var current = 0;
+  while (set[key(cursor)]){ current++; cursor.setDate(cursor.getDate() - 1); }
+  var weekAgo = new Date(now); weekAgo.setDate(weekAgo.getDate() - 6);
+  var thisWeek = (dates || []).filter(function(d){ return d >= key(weekAgo) && d <= key(now); }).length;
+  return { current:current, totalDays:(dates || []).length, thisWeek:thisWeek,
+           activeToday: !!set[key(now)] };
+}
+/* Broker recheck milestones: 45d, 90d, then every 90d. A proof check after a
+ * milestone clears it; the next uncleared milestone is what is due. */
+function nextRecheck(step, doneDate, proof){
+  if (!step.broker || !doneDate) return null;
+  var done = new Date(doneDate + 'T00:00:00');
+  var proofDate = proof && proof.date ? new Date(proof.date + 'T00:00:00') : null;
+  var marks = [45, 90, 180, 270, 360, 450, 540, 630, 720];
+  for (var i = 0; i < marks.length; i++){
+    var d = new Date(done); d.setDate(d.getDate() + marks[i]);
+    if (!proofDate || proofDate < d) return { date:fmtDate(d), days:marks[i] };
+  }
+  var last = new Date(done); last.setDate(last.getDate() + 810);
+  return { date:fmtDate(last), days:810 };
+}
+function recheckItems(steps, profile, today, withinDays){
+  var now = today ? new Date(today + 'T00:00:00') : new Date();
+  var out = [];
+  steps.forEach(function(s){
+    var r = nextRecheck(s, (profile.done || {})[s.id], (profile.proof || {})[s.id]);
+    if (r && (new Date(r.date + 'T00:00:00') - now) <= (withinDays == null ? 30 : withinDays) * 864e5)
+      out.push({ step:s, due:r.date, days:r.days, overdue:new Date(r.date + 'T00:00:00') < now });
+  });
+  return out.sort(function(a,b){ return a.due < b.due ? -1 : 1; });
+}
+/* Household summary (pure) */
+function householdSummary(profiles, steps){
+  var people = (profiles || []).map(function(p){
+    var done = steps.filter(function(s){ return p.done && p.done[s.id]; }).length;
+    var next = steps.filter(function(s){ return !(p.done && p.done[s.id]); })[0] || null;
+    return { id:p.id, name:p.name, done:done, total:steps.length,
+             pct:steps.length ? Math.round(done / steps.length * 100) : 0,
+             calls:(p.calls || []).length, next:next ? next.title : null };
+  });
+  return { people:people,
+           totalDone:people.reduce(function(a,p){ return a + p.done; }, 0),
+           totalPossible:people.length * steps.length };
+}
+/* CSV wizard: alias headers + preview + dedupe (pure) */
+function csvHeaderMap(headerRow){
+  return headerRow.map(function(c){
+    var h = String(c || '').trim().toLowerCase();
+    for (var field in CSV_ALIASES) if (CSV_ALIASES[field].indexOf(h) >= 0) return field;
+    return null;
+  });
+}
+function callKey(c){ return [c.when, (c.number||'').replace(/\D/g,''), (c.company||'').trim().toLowerCase()].join('|'); }
+function csvPreview(text, existingCalls){
+  var r = csvToCalls(text);
+  var seen = {}; (existingCalls || []).forEach(function(c){ seen[callKey(c)] = 1; });
+  var fresh = [], dupes = 0;
+  r.calls.forEach(function(c){
+    if (seen[callKey(c)]) dupes++;
+    else { seen[callKey(c)] = 1; fresh.push(c); }
+  });
+  return { fresh:fresh, duplicates:dupes, skipped:r.skipped, total:r.calls.length };
+}
+/* One-tap evidence pack: single self-contained printable HTML (pure) */
+function evidencePackHTML(profile, steps, generated){
+  var a = analyzeCalls(profile.calls || [], profile.registryDate);
+  var companies = {};
+  (profile.calls || []).forEach(function(c){ if (c.company) companies[c.company] = 1; });
+  var letters = Object.keys(companies).map(function(co){
+    return '<h2>Demand letter — ' + esc(co) + '</h2><pre>' +
+      esc(demandLetter(profile.profile || {}, co, profile.calls || [], a)) + '</pre>';
+  }).join('');
+  var photos = (profile.attachments || []).map(function(x){
+    return '<p>' + esc(x.kind) + ' · ' + esc(x.date || '') + '</p>' +
+      (x.data ? '<img style="max-width:480px" src="' + x.data + '">' : '<p>(photo stored on device)</p>');
+  }).join('');
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Starve the Chain — Evidence Pack</title>' +
+    '<style>body{font-family:Georgia,serif;max-width:760px;margin:24px auto;padding:0 16px;color:#111}pre{white-space:pre-wrap;border:1px solid #999;padding:12px}h1,h2{font-family:Helvetica,Arial,sans-serif}</style></head><body>' +
+    '<h1>Evidence Pack — ' + esc(profile.name) + '</h1>' +
+    '<p>Generated ' + esc(generated || fmtDate(new Date())) + ' · Registry date: ' + esc(profile.registryDate || 'not recorded') +
+    ' · State: ' + esc(profile.stateCode || 'not set') + '</p>' +
+    '<p><em>Template/information only — not legal advice. Estimates are statutory ceilings; courts decide.</em></p>' +
+    '<h2>Opt-out record</h2>' + steps.filter(function(s){ return profile.done && profile.done[s.id]; })
+      .map(function(s){ return '<p>✓ ' + esc(s.title) + ' — ' + esc(profile.done[s.id]) + '</p>'; }).join('') +
+    '<h2>Call log (' + (profile.calls || []).length + ')</h2>' +
+    (profile.calls || []).map(function(c){ return '<p>' + esc(String(c.when).replace('T',' ')) + ' · ' +
+      esc(c.company || 'Unknown') + ' · ' + esc(c.number || '') + (c.robocall ? ' · robocall' : '') +
+      (c.pitch ? ' · ' + esc(c.pitch) : '') + (c.notes ? ' · ' + esc(c.notes) : '') + '</p>'; }).join('') +
+    '<h2>Potential violations (estimate)</h2>' +
+    (a.flags.map(function(f){ return '<p>⚑ ' + esc(f.company) + ' — ' + esc(f.text) + '</p>'; }).join('') || '<p>None flagged.</p>') +
+    '<p><strong>Estimated statutory ceiling: $' + a.estLow.toLocaleString() + '–$' + a.estHigh.toLocaleString() +
+    '</strong> (' + a.violations + ' potential violations)</p>' +
+    '<h2>Evidence photos</h2>' + (photos || '<p>None attached.</p>') + letters +
+    '<h2>Small-claims checklist</h2><ol><li>Real company name + mailing address.</li>' +
+    '<li>This pack + call-history screenshots.</li><li>Registry confirmation with registration date.</li>' +
+    '<li>Demand letter by certified mail; keep receipt; wait 30 days.</li>' +
+    '<li>File in small claims; TCPA deadline generally 4 years.</li></ol>' +
+    '</body></html>';
+}
+
 /* Clickable info panel content for any step (pure) */
 function infoFor(step, infoMap){
   var x = (infoMap || {})[step.id] || {};
@@ -274,7 +434,10 @@ if (typeof module !== 'undefined') {
     blankProfile:blankProfile, migrate:migrate, normalize:normalize, activeProfile:activeProfile,
     dueItems:dueItems, stateAdvice:stateAdvice, recordingAdvice:recordingAdvice,
     parseCSV:parseCSV, csvToCalls:csvToCalls, settlementStats:settlementStats,
-    freezeSummary:freezeSummary, infoFor:infoFor, BUREAUS:BUREAUS, TOUR:TOUR, I18N:I18N,
+    freezeSummary:freezeSummary, infoFor:infoFor, deepLinkFor:deepLinkFor, DEEP_LINKS:DEEP_LINKS,
+    activityDates:activityDates, streakStats:streakStats, nextRecheck:nextRecheck, recheckItems:recheckItems,
+    householdSummary:householdSummary, csvHeaderMap:csvHeaderMap, csvPreview:csvPreview,
+    evidencePackHTML:evidencePackHTML, AZ_PRIVACY:AZ_PRIVACY, TOUR_ES:TOUR_ES, BUREAUS:BUREAUS, TOUR:TOUR, I18N:I18N,
     KEY:KEY, OLD_KEY:OLD_KEY };
 }
 
@@ -385,12 +548,23 @@ if (typeof document !== 'undefined') {
       '> <span class="title">' + esc(s.title) + '</span></label>' +
       '<p class="meta">' + esc(s.time) + ' · ' + esc(s.cost) + ' · Asks: ' + esc(s.asks) + '</p>' +
       '<p>' + esc(s.why) + '</p>' + infoPanel(s) +
-      (s.url ? '<a class="go" target="_blank" rel="noopener" href="' + s.url + '">Open official site →</a>' : '') +
+      (deepLinkFor(s) ? '<a class="go" target="_blank" rel="noopener" href="' + deepLinkFor(s) + '">' +
+        esc((I18N[state.lang] || I18N.en).openSite) + '</a>' +
+        '<button class="small" data-copydetails="1">' + esc((I18N[state.lang] || I18N.en).copyDetails) + '</button>' : '') +
       (done ? '<p class="donedate">Done ' + esc(done) +
         (renew ? ' · ' + (s.broker ? 'recheck' : 'renew') + ' by ' + fmtDate(renew) : '') + '</p>' : '') +
       proofBlock(s) + '</article>';
   }
   function bindStepChecks(scope){
+    Array.prototype.forEach.call(scope.querySelectorAll('[data-copydetails]'), function(b){
+      b.addEventListener('click', function(){
+        var txt = [P().profile.name || P().name, P().profile.phone || ''].filter(Boolean).join('\n');
+        var done = function(){ b.textContent = 'Copied ✓'; setTimeout(renderAll, 1200); };
+        if (navigator.clipboard && navigator.clipboard.writeText)
+          navigator.clipboard.writeText(txt).then(done, function(){ prompt('Copy your details:', txt); });
+        else prompt('Copy your details:', txt);
+      });
+    });
     Array.prototype.forEach.call(scope.querySelectorAll('[data-step]'), function(cb){
       cb.addEventListener('change', function(){
         if (cb.checked) P().done[cb.dataset.step] = fmtDate(new Date());
@@ -437,12 +611,28 @@ if (typeof document !== 'undefined') {
     Array.prototype.forEach.call($('profile-bar').querySelectorAll('[data-profile]'), function(b){
       b.addEventListener('click', function(){ state.activeId = b.dataset.profile; persist(); renderAll(); });
     });
-    $('profile-list').innerHTML = state.profiles.map(function(p){
-      var doneCount = Object.keys(p.done).length;
-      return '<p><strong>' + esc(p.name) + '</strong> <span class="meta">' + doneCount + ' steps done · ' +
-        p.calls.length + ' calls logged' + (p.stateCode ? ' · ' + esc(p.stateCode) : '') + '</span> ' +
-        (state.profiles.length > 1 ? '<button class="small danger" data-delprofile="' + p.id + '">Remove</button>' : '') + '</p>';
-    }).join('');
+    var hs = householdSummary(state.profiles, STC_STEPS);
+    $('profile-list').innerHTML = '<p class="meta">Household: ' + hs.totalDone + ' of ' + hs.totalPossible +
+      ' step-checks across ' + state.profiles.length + ' ' + (state.profiles.length === 1 ? 'person' : 'people') + '</p>' +
+      hs.people.map(function(p){
+        return '<div class="person"><p><strong>' + esc(p.name) + '</strong> <span class="meta">' +
+          p.done + '/' + p.total + ' steps (' + p.pct + '%) · ' + p.calls + ' calls logged' +
+          (p.next ? ' · next: ' + esc(p.next) : ' · all steps done 🎉') + '</span></p>' +
+          '<div class="bar" role="progressbar" aria-valuenow="' + p.pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(p.name) + ' progress"><span style="width:' + p.pct + '%"></span></div>' +
+          '<button class="small" data-switchprofile="' + p.id + '">Switch to ' + esc(p.name) + '</button> ' +
+          '<button class="small" data-renameprofile="' + p.id + '">Rename</button> ' +
+          (state.profiles.length > 1 ? '<button class="small danger" data-delprofile="' + p.id + '">Remove</button>' : '') + '</div>';
+      }).join('');
+    Array.prototype.forEach.call($('profile-list').querySelectorAll('[data-switchprofile]'), function(b){
+      b.addEventListener('click', function(){ state.activeId = b.dataset.switchprofile; persist(); renderAll(); });
+    });
+    Array.prototype.forEach.call($('profile-list').querySelectorAll('[data-renameprofile]'), function(b){
+      b.addEventListener('click', function(){
+        var p = state.profiles.filter(function(x){ return x.id === b.dataset.renameprofile; })[0];
+        var name = prompt('New name for this profile:', p.name);
+        if (name && name.trim()){ p.name = name.trim().slice(0,40); persist(); renderAll(); }
+      });
+    });
     Array.prototype.forEach.call($('profile-list').querySelectorAll('[data-delprofile]'), function(b){
       b.addEventListener('click', function(){
         if (!confirm('Remove this profile and all its data on this device?')) return;
@@ -457,6 +647,15 @@ if (typeof document !== 'undefined') {
       return '<option value="' + s.code + '"' + (s.code === current ? ' selected' : '') + '>' +
         esc(s.name) + '</option>'; }).join('');
   }
+  var notifiedKey = '';
+  function maybeNotify(rechecks, due){
+    var n = (rechecks || []).length + (due || []).length;
+    if (!n || !('Notification' in window) || Notification.permission !== 'granted') return;
+    var key = fmtDate(new Date()) + ':' + n;
+    if (notifiedKey === key || sessionStorage.getItem('stc-notified') === key) return;
+    notifiedKey = key; try { sessionStorage.setItem('stc-notified', key); } catch(e){}
+    try { new Notification('Starve the Chain', { body:n + ' recheck/renewal item(s) due. Open the app to see them.' }); } catch(e){}
+  }
   function renderStart(){
     renderProfiles();
     stateOptions($('state-select'), P().stateCode);
@@ -467,15 +666,43 @@ if (typeof document !== 'undefined') {
         esc(myState().recording === 'all' ? 'all-party consent (everyone must agree)' :
             myState().recording === 'mixed' ? 'mixed/disputed — announce first' :
             'one-party consent (you may record calls you are on)') + '.</p>' : '');
-    var due = dueItems(STC_STEPS, P().done, null, 30);
-    $('due-box').innerHTML = due.length ? '<article class="card"><h2>⏰ Due soon</h2>' +
-      due.map(function(d){ return '<p>' + (d.overdue ? '⚠️ Overdue: ' : '') + esc(d.step.title) +
-        ' — ' + (d.step.broker ? 'recheck' : 'renew') + ' by ' + esc(d.due) + '</p>'; }).join('') + '</article>' : '';
+    var ss2 = streakStats(activityDates(P()), null);
+    var rechecks = recheckItems(STC_STEPS, P(), null, 30);
+    var due = dueItems(STC_STEPS.filter(function(s){ return !s.broker; }), P().done, null, 30);
+    var L = I18N[state.lang] || I18N.en;
+    $('streak-box').innerHTML = '<article class="card"><h2>' + esc(L.streakH) + '</h2>' +
+      '<p class="big">' + (ss2.current ? ss2.current + '-day streak' : 'No streak yet — one check-off starts it') +
+      ' · ' + ss2.thisWeek + ' active day(s) this week · ' + ss2.totalDays + ' total</p>' +
+      '<p class="meta">Broker rechecks land at 45 days, 90 days, then quarterly. ' +
+      (rechecks.length ? rechecks.length + ' recheck(s) due within 30 days.' : 'Nothing due in the next 30 days.') + '</p>' +
+      '<button class="small" id="remind-btn">' + esc(L.remindBtn) + '</button>' +
+      '<p class="meta">Reminders fire when you open the app (no server, so no background push — that is the privacy trade).</p></article>';
+    var rb = $('remind-btn');
+    if (rb) rb.addEventListener('click', function(){
+      if (!('Notification' in window)) { alert('This browser does not support notifications. Due items still show here.'); return; }
+      Notification.requestPermission().then(function(p){
+        alert(p === 'granted' ? 'Reminders on. Due rechecks will notify when you open the app.' : 'Notifications not granted — due items still show here.');
+        if (p === 'granted') maybeNotify(rechecks, due);
+      });
+    });
+    maybeNotify(rechecks, due);
+    var items = rechecks.map(function(d){ return '<p>' + (d.overdue ? '⚠️ Overdue: ' : '') + esc(d.step.title) +
+        ' — ' + d.days + '-day recheck by ' + esc(d.due) + '</p>'; })
+      .concat(due.map(function(d){ return '<p>' + (d.overdue ? '⚠️ Overdue: ' : '') + esc(d.step.title) +
+        ' — renew by ' + esc(d.due) + '</p>'; }));
+    $('due-box').innerHTML = items.length ? '<article class="card"><h2>' + esc(L.dueH) + '</h2>' + items.join('') + '</article>' : '';
+    $('az-box').innerHTML = '<article class="card"><h2>' + esc(L.azH) + '</h2>' +
+      '<p class="big">' + esc(AZ_PRIVACY.status) + '</p>' +
+      AZ_PRIVACY.bills.map(function(b){ return '<p><strong>' + esc(b.id) + '</strong> — ' + esc(b.what) + '<br><span class="meta">' + esc(b.outcome) + '</span></p>'; }).join('') +
+      '<ul>' + AZ_PRIVACY.today.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<p>' + esc(AZ_PRIVACY.watch) + '</p>' +
+      '<p>' + AZ_PRIVACY.links.map(function(l){ return '<a class="go alt" target="_blank" rel="noopener" href="' + l.url + '">' + esc(l.label) + ' →</a>'; }).join(' ') + '</p>' +
+      '<p class="meta">Static snapshot checked ' + esc(AZ_PRIVACY.checked) + ' — not live data. The app makes no network calls.</p></article>';
   }
   var tourIdx = -1;
   function renderTour(){
     if (tourIdx < 0){ $('tour-box').innerHTML = ''; return; }
-    var t = TOUR[tourIdx];
+    var t = (state.lang === 'es' ? TOUR_ES : TOUR)[tourIdx];
     $('tour-box').innerHTML = '<div class="tour" role="dialog" aria-label="Tour">' +
       '<p class="meta">Tour ' + (tourIdx + 1) + ' of ' + TOUR.length + '</p>' +
       '<h3>' + esc(t.title) + '</h3><p>' + esc(t.text) + '</p>' +
@@ -700,8 +927,8 @@ if (typeof document !== 'undefined') {
         setTimeout(function(){ el.classList.remove('flash'); }, 2000); }
     });
     $('lang-toggle').addEventListener('click', function(){
-      state.lang = state.lang === 'es' ? 'en' : 'es'; persist(); applyLang();
-      if (state.lang === 'es') alert('La navegación está en español. Las guías detalladas se están traduciendo — por ahora siguen en inglés.');
+      state.lang = state.lang === 'es' ? 'en' : 'es'; persist(); renderAll();
+      if (state.lang === 'es') alert('La interfaz está en español. Las guías detalladas siguen en inglés por ahora — se dice honestamente en la app.');
     });
     $('tour-start').addEventListener('click', function(){ tourIdx = 0; renderTour(); });
     $('state-select').addEventListener('change', function(e){
@@ -734,12 +961,28 @@ if (typeof document !== 'undefined') {
       var f = e.target.files && e.target.files[0]; if (!f) return;
       f.text().then(function(t){ $('csv-text').value = t; });
     });
+    var pendingImport = null;
+    $('csv-preview').addEventListener('click', function(){
+      var r = csvPreview($('csv-text').value, P().calls);
+      pendingImport = r.fresh;
+      $('csv-result').innerHTML = 'Preview: <strong>' + r.fresh.length + ' new</strong> · ' +
+        r.duplicates + ' duplicate(s) skipped · ' + r.skipped + ' unreadable row(s).' +
+        (r.fresh.length ? '<br>' + r.fresh.slice(0,5).map(function(c){
+          return esc(c.when.replace('T',' ')) + ' · ' + esc(c.company || 'Unknown') + ' · ' + esc(c.number || ''); }).join('<br>') +
+          (r.fresh.length > 5 ? '<br>…and ' + (r.fresh.length - 5) + ' more' : '') : '');
+      $('csv-import').disabled = !r.fresh.length;
+    });
     $('csv-import').addEventListener('click', function(){
-      var r = csvToCalls($('csv-text').value);
-      r.calls.forEach(function(c){ c.id = 'c' + Date.now().toString(36) + Math.floor(Math.random()*1e5); P().calls.push(c); });
-      persist(); renderLog();
-      $('csv-result').textContent = 'Imported ' + r.calls.length + ' calls' +
-        (r.skipped ? ', skipped ' + r.skipped + ' rows with unreadable dates.' : '.');
+      var rows = pendingImport || csvPreview($('csv-text').value, P().calls).fresh;
+      rows.forEach(function(c){ c.id = 'c' + Date.now().toString(36) + Math.floor(Math.random()*1e5); P().calls.push(c); });
+      pendingImport = null; persist(); renderLog();
+      $('csv-result').textContent = 'Imported ' + rows.length + ' calls. Duplicates were skipped.';
+      $('csv-import').disabled = true;
+    });
+    $('csv-template').addEventListener('click', function(){
+      var blob = new Blob(['when,number,company,pitch,robocall,notes\n2026-12-01 10:30,602-555-0100,Example Solar,solar panels,yes,asked where they got number\n'], {type:'text/csv'});
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = 'starve-the-chain-calls-template.csv'; a.click(); URL.revokeObjectURL(a.href);
     });
     $('mail-form').addEventListener('submit', function(e){
       e.preventDefault();
@@ -771,6 +1014,13 @@ if (typeof document !== 'undefined') {
         P().calls, analyzeCalls(P().calls, P().registryDate));
     });
     $('print-evidence').addEventListener('click', function(){ window.print(); });
+    $('pack-evidence').addEventListener('click', function(){
+      var copy = JSON.parse(JSON.stringify(P()));
+      copy.attachments.forEach(function(a){ a.data = attCache[a.id] || a.data || ''; });
+      var blob = new Blob([evidencePackHTML(copy, STC_STEPS, fmtDate(new Date()))], {type:'text/html'});
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = 'starve-the-chain-evidence-pack.html'; a.click(); URL.revokeObjectURL(a.href);
+    });
     $('export-data').addEventListener('click', function(){
       var copy = JSON.parse(JSON.stringify(state));
       copy.profiles.forEach(function(pr){ pr.attachments.forEach(function(a){ a.data = attCache[a.id] || a.data || ''; }); });

@@ -35,4 +35,13 @@ personally. Estimates are statutory ceilings; courts decide.
 ## Use
 Open the GitHub Pages URL, or serve this folder with any static host.
 
-SW cache starve-the-chain-v5. Tests: `node test.js` (190 assertions).
+SW cache starve-the-chain-v7. Tests: `node test.js` (205 assertions).
+
+## Dec 13, 2026 — do-it-all improvements
+- One-tap deep links to exact opt-out pages + copy name/phone for pasting (no cross-site prefill — that would leak data).
+- Progress streaks; broker rechecks at 45 days, 90 days, then quarterly; opt-in on-device reminders when the app opens (no server = no background push, stated in-app).
+- CSV import wizard: alias headers (date/phone/business…), preview, duplicate skipping, template download.
+- Household polish: per-person progress bars, next step, switch/rename, household totals.
+- One-tap evidence pack: single self-contained HTML (record, calls, flags, photos, demand letters, checklist) — print to PDF for court.
+- Fuller Spanish: full UI chrome + tour; detailed guides still English, said honestly in-app.
+- Arizona privacy tracker: static snapshot checked 2026-12-13 (no comprehensive law; SB 1815/SB 1790 died in committee), labeled not-live.

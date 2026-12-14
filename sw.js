@@ -1,4 +1,4 @@
-var CACHE_PREFIX='starve-the-chain-';var CACHE=CACHE_PREFIX+'v6';
+var CACHE_PREFIX='starve-the-chain-';var CACHE=CACHE_PREFIX+'v7';
 var ASSETS=['./','./index.html','./styles.css','./data.js','./states.js','./content.js','./app.js','./manifest.webmanifest','./icons/icon.svg'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ASSETS)}))});
 self.addEventListener('message',function(e){if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting()});
