@@ -178,5 +178,5 @@ ok(pack.includes('Evidence Pack') && pack.includes('Demand letter — SolarCo') 
 ok(app3.AZ_PRIVACY.checked==='2026-12-13' && /No comprehensive/.test(app3.AZ_PRIVACY.status) && app3.AZ_PRIVACY.bills.length>=2, 'AZ tracker static snapshot');
 ok(app3.I18N.es.packEv && app3.I18N.es.streakH && app3.TOUR_ES.length===5, 'fuller spanish chrome + tour');
 ok(index.includes('streak-box') && index.includes('az-box') && index.includes('csv-preview') && index.includes('pack-evidence'), 'new UI wired');
-ok(fs.readFileSync(__dirname+'/sw.js','utf8').includes("+'v7'"), 'sw cache v7');
+ok(fs.readFileSync(__dirname+'/sw.js','utf8').includes("+'v8'"), 'sw cache v8');
 console.log('starve-the-chain do-it-all: ' + n + ' total assertions passed');

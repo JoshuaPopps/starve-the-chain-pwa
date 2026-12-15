@@ -3,12 +3,6 @@ Standalone phone-first PWA.
 FREE FOREVER for users: no paid tiers, no upsells, no donation jar in the app.
 Only money anywhere: optional third-party services labeled as such
 (DMAchoice $8/10 years to the ANA, listed last after free alternatives).
-![starve-the-chain-pwa screenshot](docs/screenshots/starve-the-chain-pwa.png)
-## How to use
-
-**[Step-by-step walkthrough with pictures](docs/WALKTHROUGH.md)**
-
-
 
 ## What it does
 - Start: 1-minute tour, state-rights router (51 states+DC: privacy law, GPC,
@@ -51,3 +45,7 @@ SW cache starve-the-chain-v7. Tests: `node test.js` (205 assertions).
 - One-tap evidence pack: single self-contained HTML (record, calls, flags, photos, demand letters, checklist) — print to PDF for court.
 - Fuller Spanish: full UI chrome + tour; detailed guides still English, said honestly in-app.
 - Arizona privacy tracker: static snapshot checked 2026-12-13 (no comprehensive law; SB 1815/SB 1790 died in committee), labeled not-live.
+
+## Disclaimer
+
+Independent project. Not affiliated with or endorsed by any company or agency named in the app. All trademarks belong to their owners. Not legal advice.
