@@ -4,6 +4,10 @@ FREE FOREVER for users: no paid tiers, no upsells, no donation jar in the app.
 Only money anywhere: optional third-party services labeled as such
 (DMAchoice $8/10 years to the ANA, listed last after free alternatives).
 ![starve-the-chain-pwa screenshot](docs/screenshots/starve-the-chain-pwa.png)
+## How to use
+
+**[Step-by-step walkthrough with pictures](docs/WALKTHROUGH.md)**
+
 
 
 ## What it does
