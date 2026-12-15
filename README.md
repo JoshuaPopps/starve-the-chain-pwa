@@ -3,6 +3,8 @@ Standalone phone-first PWA.
 FREE FOREVER for users: no paid tiers, no upsells, no donation jar in the app.
 Only money anywhere: optional third-party services labeled as such
 (DMAchoice $8/10 years to the ANA, listed last after free alternatives).
+![starve-the-chain-pwa screenshot](docs/screenshots/starve-the-chain-pwa.png)
+
 
 ## What it does
 - Start: 1-minute tour, state-rights router (51 states+DC: privacy law, GPC,
